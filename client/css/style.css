@@ -105,6 +105,39 @@ body {
   opacity: 0.9;
 }
 
+/* ===== Sheet Instructions ===== */
+.sheet-instructions {
+  margin-top: 20px;
+  text-align: right;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.sheet-instructions summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.sheet-instructions ol {
+  margin: 12px 20px 12px 0;
+  padding: 0;
+  line-height: 1.8;
+}
+
+.sheet-instructions a {
+  color: var(--bg-body);
+  text-decoration: underline;
+}
+
+.instructions-note {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--green);
+  font-weight: 500;
+}
+
 /* ===== Board Header ===== */
 .board-header {
   background: var(--bg-header);
