@@ -74,6 +74,8 @@ const Board = (() => {
       const user = Auth.getUser();
       if (user) {
         showBoard();
+      } else {
+        namePage.classList.remove('hidden');
       }
     });
 
