@@ -1,0 +1,18 @@
+{
+  "name": "mamavi",
+  "version": "2.0.0",
+  "description": "MaMaVi - מה מביאים - Event item assignment manager",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "keywords": [],
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "googleapis": "^140.0.1",
+    "ws": "^8.18.0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^node -e \"require\\('\\./server/services/roomManager'\\); require\\('\\./server/ws/handler'\\); console\\.log\\('All modules load OK'\\)\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

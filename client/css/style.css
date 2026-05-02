@@ -1,0 +1,354 @@
+/* ===== CSS Variables & Reset ===== */
+:root {
+  --bg-body: #0079bf;
+  --bg-card: #fff;
+  --bg-card-hover: #f4f5f7;
+  --bg-header: #026aa7;
+  --text-primary: #172b4d;
+  --text-secondary: #5e6c84;
+  --text-white: #fff;
+  --border-radius: 8px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --green: #61bd4f;
+  --green-light: #e4f7e0;
+  --red: #eb5a46;
+  --font: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-body);
+  color: var(--text-primary);
+  min-height: 100vh;
+  direction: rtl;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== Name Entry Page ===== */
+.name-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.name-card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 40px 32px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: var(--shadow-hover);
+  text-align: center;
+}
+
+.logo {
+  font-size: 2.2rem;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  font-weight: 400;
+}
+
+.name-prompt {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  color: var(--text-secondary);
+}
+
+.name-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 1.1rem;
+  border: 2px solid #dfe1e6;
+  border-radius: var(--border-radius);
+  font-family: var(--font);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.name-input:focus {
+  outline: none;
+  border-color: var(--bg-body);
+}
+
+.btn-go {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.1rem;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-family: var(--font);
+  font-weight: 600;
+  transition: opacity 0.15s;
+}
+
+.btn-go:hover {
+  opacity: 0.9;
+}
+
+/* ===== Board Header ===== */
+.board-header {
+  background: var(--bg-header);
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-right,
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-name {
+  color: var(--text-white);
+  font-size: 1rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 6px 14px;
+  border-radius: 4px;
+}
+
+.board-title {
+  text-align: center;
+  color: var(--text-white);
+  padding: 16px 20px 8px;
+  font-size: 1.3rem;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-family: var(--font);
+  transition: opacity 0.15s;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn-primary {
+  background: rgba(255, 255, 255, 0.25);
+  color: var(--text-white);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text-white);
+}
+
+/* ===== Items List ===== */
+.items-list {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ===== Item Row ===== */
+.item-row {
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: box-shadow 0.15s ease, transform 0.1s ease;
+  cursor: pointer;
+}
+
+.item-row:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+.item-row.claimed-mine {
+  background: var(--green-light);
+  border-right: 4px solid var(--green);
+}
+
+.item-row.claimed-other {
+  background: #f9f9f9;
+  opacity: 0.7;
+  cursor: default;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.item-name {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.item-user {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.item-action {
+  display: flex;
+  align-items: center;
+}
+
+.btn-claim {
+  padding: 6px 14px;
+  border: 2px dashed #ccc;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 0.85rem;
+  transition: all 0.15s;
+}
+
+.btn-claim:hover {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--green-light);
+}
+
+.btn-unclaim {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  background: var(--red);
+  color: #fff;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  transition: opacity 0.15s;
+}
+
+.btn-unclaim:hover {
+  opacity: 0.8;
+}
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  z-index: 2000;
+  animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* ===== Loading ===== */
+.loading {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 20px;
+  font-size: 1rem;
+}
+
+/* ===== Spinner Overlay ===== */
+.spinner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner-text {
+  color: #fff;
+  margin-top: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .board-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-right,
+  .header-left {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .items-list {
+    padding: 12px;
+  }
+
+  .name-card {
+    padding: 24px 16px;
+  }
+}

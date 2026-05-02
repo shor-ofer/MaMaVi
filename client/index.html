@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MaMaVi — מה מביאים?</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sheet URL entry page -->
+    <div class="name-page" id="sheetPage">
+      <div class="name-card">
+        <h1 class="logo">🎉 MaMaVi</h1>
+        <h2 class="subtitle">מה מביאים?</h2>
+        <p class="name-prompt">הדביקו קישור לגיליון Google Sheets:</p>
+        <form id="sheetForm" autocomplete="on">
+          <input type="url" id="sheetUrlInput" name="url" class="name-input" dir="ltr" placeholder="https://docs.google.com/spreadsheets/d/.../edit" autocomplete="url">
+          <button type="submit" class="btn btn-go">המשך</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Name entry page -->
+    <div class="name-page hidden" id="namePage">
+      <div class="name-card">
+        <h1 class="logo">🎉 MaMaVi</h1>
+        <h2 class="subtitle" id="eventTitle">מה מביאים?</h2>
+        <p class="name-prompt" id="namePrompt">מה השם שלך?</p>
+        <form id="nameForm" autocomplete="on">
+          <input type="text" id="nameInput" name="name" class="name-input" placeholder="הכנס/י שם..." autocomplete="name">
+          <button type="submit" class="btn btn-go" id="btnGo">יאללה!</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Items board page -->
+    <div class="board-page hidden" id="boardPage">
+      <header class="board-header">
+        <div class="header-right">
+          <span class="user-name" id="currentUser"></span>
+          <button class="btn btn-secondary" id="btnChangeUser">החלף שם</button>
+        </div>
+        <div class="header-left">
+          <button class="btn btn-primary" id="btnSave">💾 שמור</button>
+          <button class="btn btn-primary" id="btnOpenSheet">📄 פתח גיליון</button>
+          <button class="btn btn-primary" id="btnCopyLink">📋 העתק קישור</button>
+        </div>
+      </header>
+
+      <h2 class="board-title" id="boardTitle"></h2>
+
+      <div class="items-list" id="itemsList">
+        <div class="loading">טוען פריטים...</div>
+      </div>
+
+      <!-- Toast notification -->
+      <div class="toast hidden" id="toast"></div>
+    </div>
+
+    <!-- Spinner overlay -->
+    <div class="spinner-overlay hidden" id="spinnerOverlay">
+      <div class="spinner"></div>
+      <div class="spinner-text" id="spinnerText">טוען...</div>
+    </div>
+  </div>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/wsClient.js"></script>
+  <script src="/js/share.js"></script>
+  <script src="/js/board.js"></script>
+</body>
+</html>
